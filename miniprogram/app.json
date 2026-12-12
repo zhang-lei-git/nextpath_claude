@@ -1,0 +1,25 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/login/index",
+    "pages/scores/index",
+    "pages/score-entry/index",
+    "pages/analysis/index",
+    "pages/reports/index",
+    "pages/report-web/index",
+    "pages/school-detail/index",
+    "pages/schools/index",
+    "pages/profile/index",
+    "pages/outcome/index",
+    "pages/privacy/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "NextPath",
+    "navigationBarBackgroundColor": "#F5F7F5",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F5F7F5"
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

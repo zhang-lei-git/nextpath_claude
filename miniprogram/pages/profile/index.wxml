@@ -1,0 +1,46 @@
+<view class="page">
+  <block wx:if="{{guest}}">
+    <view class="page-title">我的</view>
+    <view class="form card"><view class="field"><view class="label">登录后保存孩子的成绩和报告</view><button class="primary-button" bindtap="login">微信登录</button></view>
+    <view class="action-row"><view>隐私说明</view><button class="action-link" bindtap="showPrivacy">查看 ›</button></view></view>
+  </block>
+  <block wx:elif="{{profileReady}}">
+  <view class="page-title">孩子档案</view>
+  <view class="form card">
+    <view class="field"><view class="label">孩子称呼</view><input placeholder="例如：小远" value="{{form.student_name}}" data-key="student_name" bindinput="input" /></view>
+    <view class="field">
+      <view class="label">所在初中</view>
+      <input placeholder="输入学校名称后选择" value="{{form.junior_school}}" data-key="junior_school" bindinput="input" />
+      <view class="school-matches" wx:if="{{juniorMatches.length}}">
+        <view class="school-match" wx:for="{{juniorMatches}}" wx:key="id" data-name="{{item.entity_name}}" data-key="junior_school" bindtap="selectSchool">
+          <view>{{item.entity_name}}</view><text>{{item.value.district || '西安'}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="field"><view class="label">当前年级</view><picker range="{{grades}}" value="{{gradeIndex}}" bindchange="gradeChange"><view class="picker-value">{{form.grade}}</view></picker></view>
+    <view class="field"><view class="label">中考届别</view><picker range="{{cohorts}}" value="{{cohortIndex}}" bindchange="cohortChange"><view class="picker-value">{{form.cohort_year}} 届</view></picker></view>
+    <view class="field"><view class="label">招生区域</view><picker range="{{regions}}" value="{{regionIndex}}" bindchange="regionChange"><view class="picker-value">{{form.admission_region}}</view></picker></view>
+    <view class="field"><view class="label">所在班型 <text>选填</text></view><picker range="{{classTypes}}" value="{{classTypeIndex}}" bindchange="classTypeChange"><view class="picker-value">{{form.class_type_standard === '未知' ? '暂不填写' : form.class_type_standard}}</view></picker></view>
+    <view class="field last">
+      <view class="label">目标高中 <text>选填</text></view>
+      <input placeholder="输入学校名称后选择" value="{{form.target_school}}" data-key="target_school" bindinput="input" />
+      <view class="school-matches" wx:if="{{targetMatches.length}}">
+        <view class="school-match" wx:for="{{targetMatches}}" wx:key="id" data-name="{{item.entity_name}}" data-key="target_school" bindtap="selectSchool">
+          <view>{{item.entity_name}}</view><text>{{item.value.level || item.value.district || '西安'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  <button class="primary-button save" bindtap="save" loading="{{saving}}">保存档案</button>
+  <view class="card profile-actions">
+    <view class="action-row" wx:if="{{canShareOutcome}}"><view class="action-content">中考结果回填（自愿）</view><button class="action-link" bindtap="openOutcome">查看 ›</button></view>
+    <view class="action-row"><view class="action-content">孩子的数据</view><button class="action-link" bindtap="exportData">导出数据 ›</button></view>
+    <view class="action-row"><view class="action-content">隐私说明</view><button class="action-link" bindtap="showPrivacy">查看说明 ›</button></view>
+    <view class="action-row"><view class="action-content">孩子的全部档案、成绩和报告</view><button class="action-link delete-data" bindtap="deleteData">删除数据</button></view>
+    <view class="action-row"><button class="action-link" bindtap="logout">退出登录</button></view>
+  </view>
+  </block>
+  <view wx:else class="card">正在读取档案，若长时间未加载，请返回首页重试。</view>
+</view>
+
+<bottom-nav current="profile" />

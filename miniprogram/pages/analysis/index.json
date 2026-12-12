@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "升学报告",
+  "usingComponents": {
+    "report-chart": "/components/report-chart/index"
+  }
+}

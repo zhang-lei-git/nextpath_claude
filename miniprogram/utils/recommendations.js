@@ -1,0 +1,82 @@
+const { admissionRegion } = require('./navigation')
+
+const TIERS = [['reach', '冲'], ['match', '稳'], ['safe', '保']]
+const pendingLists = new Map()
+let nextList = 0
+function clearRecommendations() { pendingLists.clear() }
+
+function takeRecommendations(id) {
+  const payload = pendingLists.get(id)
+  pendingLists.delete(id)
+  return payload
+}
+
+function recommendationGroups(scenario, preview = false) {
+  const candidates = scenario?.school_candidates || scenario?.school_tiers || {}
+  const seen = new Set()
+  const groups = TIERS.map(([key, label]) => {
+    const schools = (Array.isArray(candidates[key]) ? candidates[key] : []).filter(name => {
+      if (!name || seen.has(name)) return false
+      seen.add(name)
+      return true
+    })
+    const fit = Object.fromEntries(schools.filter(name => scenario?.school_fit?.[name]).map(name => [name, scenario.school_fit[name]]))
+    return { key, label, count: schools.length, schools, fit }
+  })
+  if (!preview) return groups
+  return groups.map(group => ({
+    ...group, schools: group.schools.slice(0, group.count * 5 >= seen.size * 2 ? 3 : 2)
+  }))
+}
+
+function openRecommendations(scenario, context) {
+  const { title = '', label = '', score = '', region, year, example = false } = context
+  const range = scenario?.estimated_rank_range
+  const interval = range?.[0] > 0 && range[1] >= range[0]
+    ? `&rank_low=${range[0]}&rank_high=${range[1]}&rank=${Math.round((range[0] + range[1]) / 2)}` : ''
+  const groups = recommendationGroups(scenario)
+  const names = groups.flatMap(group => group.schools)
+  const url = `/pages/schools/index?year=${year || 2027}&region=${encodeURIComponent(admissionRegion(region))}${interval}`
+  if (!names.length && !title) return wx.navigateTo({ url })
+  const payload = { groups, title:example ? '示例 · ' + title : title, label, score, example }
+  const id = String(++nextList)
+  pendingLists.set(id, payload)
+  if (pendingLists.size > 8) pendingLists.delete(pendingLists.keys().next().value)
+  // Pair each list with its navigation without putting school data in the URL.
+  wx.navigateTo({
+    url: url + '&recommendation=1&list_id=' + id,
+    success(result) {
+      result.eventChannel?.emit('recommendations', payload)
+    },
+    fail() { pendingLists.delete(id) }
+  })
+}
+
+function openHistoricalSchools(context) {
+  const { region, year, scenario, score } = context
+  const fullMark = scenario?.total_full_mark
+  const observed = typeof score === 'string' ? (score.trim() ? Number(score) : NaN) : score
+  const range = Number.isFinite(observed) ? [observed, observed] : scenario?.total_range
+  const comparison = fullMark > 0 && range?.length === 2 && range.every(Number.isFinite)
+    ? `&score_range=${range.join(',')}&full_mark=${fullMark}` : ''
+  wx.navigateTo({
+    url: `/pages/schools/index?year=${year || 2027}&region=${encodeURIComponent(admissionRegion(region))}&browse=1&historical=1${comparison}`
+  })
+}
+
+function openResultSchool({ name, region, year, code, campus, scenario, boundary, historical = false }) {
+  if (!name) return
+  const params = [`name=${encodeURIComponent(name)}`, `region=${encodeURIComponent(admissionRegion(region))}`, `year=${year || 2027}`]
+  if (code) params.push('code=' + encodeURIComponent(code))
+  if (campus) params.push('campus=' + encodeURIComponent(campus))
+  if (historical) params.push('historical=1')
+  else {
+    params.push('saved_result=1')
+    const position = scenario?.estimated_rank_range
+    if (scenario?.position_available && position?.[0] > 0) params.push('position=' + position.join(','))
+    if (boundary?.[0] > 0 && boundary[1] >= boundary[0]) params.push('boundary=' + boundary.join(','))
+  }
+  wx.navigateTo({url: '/pages/school-detail/index?' + params.join('&')})
+}
+
+module.exports = { recommendationGroups, openRecommendations, openHistoricalSchools, openResultSchool, takeRecommendations, clearRecommendations }

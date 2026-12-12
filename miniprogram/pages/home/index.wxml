@@ -1,0 +1,92 @@
+<view class="page home-page">
+  <view class="home-header">
+    <view class="home-title">中考升学</view>
+    <view class="home-meta" wx:if="{{dashboard.profile_complete}}">{{dashboard.cohort_year}} 届 · {{dashboard.admission_region}}</view>
+  </view>
+  <block wx:if="{{guest}}">
+    <view class="home-state card">
+      <view class="home-state-title">孩子升学，心里有底</view>
+      <view class="home-meta">记录每次模考，了解孩子的位置和高中选择。</view>
+    </view>
+    <view class="result-card">
+      <view class="result-head"><view class="home-meta">示例 · 两次模考</view><view class="result-title">比上次多 12 分</view><view class="home-meta">班级名次 第 26 → 20 名</view></view>
+      <view class="home-state"><view class="home-meta">看看这次变化对升学意味着什么。</view><button class="primary-button" bindtap="openExample">看一份模考分析示例 ›</button></view>
+    </view>
+    <view class="card home-state action-row"><button class="action-link" bindtap="findSchools">查高中 ›</button><button class="action-link" bindtap="goToEntry">录入成绩 ›</button></view>
+  </block>
+  <view class="home-state card" wx:if="{{loading && !dashboard && !guest}}">正在整理孩子的升学信息…</view>
+  <view class="home-state card action-row action-row-wrap" wx:if="{{loadError}}">
+    <view class="action-content">{{loadErrorText}}</view>
+    <button class="action-link" bindtap="retry">重新加载</button>
+  </view>
+  <block wx:if="{{dashboard}}">
+    <view class="home-state card" wx:if="{{!dashboard.profile_complete}}">
+      <view class="home-state-title">建立孩子档案</view>
+      <view class="home-meta">填写孩子称呼、所在初中和年级。</view>
+      <button class="primary-button" bindtap="showProfile">建立档案</button>
+    </view>
+    <view class="home-state card" wx:elif="{{!dashboard.latest_exam}}">
+      <view class="home-state-title">记录第一次模考</view>
+      <view class="home-meta">录入成绩后，即可查看学校建议。</view>
+      <button class="primary-button" bindtap="goToEntry">录入首次成绩</button>
+    </view>
+    <block wx:else>
+      <view class="home-record action-row">
+        <view class="action-content">持续录入模考成绩，让预估更准确。</view>
+        <button class="action-link" bindtap="goToEntry">录入成绩 ›</button>
+      </view>
+      <view class="home-state card" wx:if="{{dashboard.latest_exam.analysis_status !== 'completed'}}">
+        <view class="home-state-title">{{dashboard.latest_exam.name}} · 成绩已保存</view>
+        <view class="action-row action-row-wrap">
+          <view class="home-meta action-content">{{dashboard.latest_exam.analysis_status === 'failed' ? '分析暂未完成。' : '正在整理本次结果，可以离开后再回来。'}}</view>
+          <button class="action-link" wx:if="{{dashboard.latest_exam.analysis_status === 'failed'}}" bindtap="retryAnalysis" disabled="{{retrying}}" loading="{{retrying}}">重试本次分析</button>
+        </view>
+      </view>
+      <view class="home-change" wx:if="{{home.referenceChange}}">{{home.referenceChange}}</view>
+      <view class="result-card" wx:for="{{home.cards}}" wx:for-item="result" wx:key="key">
+        <view class="result-head">
+          <view class="result-title">{{result.title}}</view>
+          <view class="result-metrics">
+            <view><view class="metric-label">{{result.label}}</view><view class="metric-score">{{result.score}}<text class="metric-unit" wx:if="{{result.score !== ''}}"> 分</text></view></view>
+            <view class="metric-rank"><view class="metric-label">估算全区排名</view><view class="metric-number">{{result.rank || '暂无估算'}}</view></view>
+          </view>
+        </view>
+        <view class="home-change" wx:if="{{result.key === 'current' && (home.changeText || home.schoolChange)}}"><text>较上次变化</text> {{home.changeText}}{{home.changeText && home.schoolChange ? ' · ' : ''}}{{home.schoolChange}}</view>
+        <view class="home-tiers" wx:if="{{result.groups.length}}">
+          <view class="home-tier" wx:for="{{result.groups}}" wx:for-item="tier" wx:key="key">
+            <view class="tier-label {{tier.key}}">{{tier.label}}</view>
+            <view class="tier-schools">
+              <button class="school-row" wx:for="{{tier.schools}}" wx:for-item="school" wx:key="*this" data-name="{{school}}" data-scenario="{{result.key}}" bindtap="openSchool"><text>{{school}}</text><text class="home-chevron">›</text></button>
+              <view wx:if="{{!tier.count}}" class="tier-empty">{{tier.key === 'safe' ? '现有资料下，暂无留有保档余量的学校' : '暂无符合条件的学校'}}</view>
+            </view>
+          </view>
+        </view>
+        <view class="result-unavailable" wx:else>{{result.scenario.school_discovery_message || '这组成绩暂缺可换算的区域位次，冲稳保暂无法判断。'}}</view>
+        <view class="result-more action-row" wx:if="{{result.count}}">
+          <view class="action-content muted">本组 {{result.count}} 所</view>
+          <button class="action-link" bindtap="goSchools" data-scenario="{{result.key}}">查看更多 ›</button>
+        </view>
+        <view class="result-more action-row action-row-end" wx:elif="{{result.groups.length}}">
+          <button class="action-link" bindtap="findSchools">查找学校 ›</button>
+        </view>
+        <view class="result-more action-row action-row-end" wx:else>
+          <button class="action-link" data-scenario="{{result.key}}" bindtap="findHistoricalSchools">按校名查往年统招 ›</button>
+        </view>
+      </view>
+      <view class="target-card" wx:if="{{home.hasTarget && dashboard.forecast}}">
+        <view class="target-head">
+          <view class="target-label">目标高中</view>
+          <button class="school-row target-name" bindtap="openTarget"><text>{{dashboard.target_school}}</text><text class="home-chevron">›</text></button>
+        </view>
+        <view class="target-grid">
+          <view class="target-cell"><view class="home-meta">按现在的成绩</view><view class="target-readout">{{home.targetCurrent}}</view></view>
+          <view class="target-cell"><view class="home-meta">按中考预估</view><view class="target-readout target-projection">{{home.targetRelation}}</view></view>
+        </view>
+        <view class="target-range home-meta" wx:if="{{home.targetRank}}">该校录取参考排名 {{home.targetRank}} 名</view>
+      </view>
+      <button class="analysis-action" bindtap="goToAnalysis"><text>查看升学报告</text><text class="home-chevron">›</text></button>
+      <view class="action-row action-row-end"><button class="action-link find-school-link" data-scenario="current" bindtap="findHistoricalSchools">按校名查往年统招 ›</button></view>
+    </block>
+  </block>
+</view>
+<bottom-nav current="home" />

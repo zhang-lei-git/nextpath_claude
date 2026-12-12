@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>西安初三｜中考前半年规划图</title>
+<style>
+  :root{--ink:#163a35;--dim:#466357;--green:#166659;--deep:#115046;--mint:#eaf4ea;--paper:#f6f7ef;--line:#cfddd0;--amber:#ffcc7b}
+  *{box-sizing:border-box}
+  body{margin:0;background:#e4e9df;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+  .deck{display:grid;grid-template-columns:repeat(auto-fit,360px);gap:16px;justify-content:center;padding:16px}
+  .slide{width:360px;height:480px;position:relative;isolation:isolate;background:var(--paper);overflow:hidden;padding:23px 24px 24px;display:flex;flex-direction:column}
+  .slide::before{content:"";position:absolute;z-index:-1;top:-75px;right:-52px;width:208px;height:208px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 11px,#cbded055 12px 13px,transparent 14px 22px)}
+  h1,h2,h3,p{margin:0} h1,h2,h3,strong,b{font-weight:700}
+  .brand{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:650;color:var(--green)}
+  .brand span:first-child{display:flex;align-items:center;gap:7px}
+  .brand span:first-child::before{content:"";height:8px;width:8px;border-radius:2px;background:#f4ba64;transform:rotate(-13deg)}
+  .brand span:last-child{font-size:10px;letter-spacing:0.09em;font-weight:650}
+  .step{margin-top:12px;align-self:flex-start;font-size:12px;font-weight:700;background:#dfefe2;padding:5px 9px;border-radius:5px;color:#18564b}
+  h2{font-size:32px;line-height:1.16;letter-spacing:-.045em;margin-top:7px}
+  .sub{font-size:13px;color:var(--dim);line-height:1.6;margin-top:6px}
+  .content{margin-top:11px}
+  .rows{display:grid;gap:5px}
+  .row{display:grid;grid-template-columns:67px 1fr;align-items:center;gap:9px;border-bottom:1px solid var(--line);padding:6px 0;font-size:13px;line-height:1.45}
+  .row:last-child{border-bottom:0}
+  .tag{color:#16594e;background:#e1eee3;padding:5px 4px;text-align:center;border-radius:5px;font-size:12px;font-weight:700}
+  .note{border-left:3px solid #e0a752;background:#f6edd9;padding:8px 10px;margin-top:10px;font-size:13px;line-height:1.45}
+  .note b{color:#60431f}
+  .foot{position:absolute;bottom:17px;left:24px;right:24px;border-top:1px solid var(--line);padding-top:8px;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#4b645c}
+  .cover{background:var(--deep);color:#f8f9eb;padding-top:26px}
+  .cover::before{top:-68px;right:-47px;width:235px;height:235px;background:repeating-radial-gradient(circle,transparent 0 14px,#a6d9c032 15px 16px,transparent 17px 25px)}
+  .cover .brand,.cover .foot{color:#e1eddf}.cover .foot{border-color:#8cb9a683}
+  h1{font-size:44px;line-height:1.12;letter-spacing:-.061em;margin-top:13px}
+  h1 em{font-style:normal;color:var(--amber)}
+  .cover .sub{color:#e1eddf;margin-top:8px}
+  .axis{display:grid;gap:0;margin-top:14px;position:relative}
+  .axis::before{content:"";position:absolute;left:6px;top:14px;bottom:14px;width:1px;background:#9bc5b4}
+  .node{display:grid;grid-template-columns:16px 76px 1fr;gap:8px;align-items:center;position:relative;min-height:36px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--amber);margin-left:2px}
+  .when{font-size:12px;color:#d8ebdc;font-weight:600}
+  .node b{font-size:14px;color:#fff9e9}
+  .flow{display:grid;gap:7px}
+  .flow>div{background:#e9f1e5;display:grid;grid-template-columns:29px 1fr;align-items:center;padding:7px 9px;border-radius:7px;gap:8px}
+  .flow strong{border-radius:50%;background:#d3e8d7;display:grid;place-items:center;width:27px;height:27px;color:#18564b;font-size:13px}
+  .flow p{font-size:13px;line-height:1.43}
+  .checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .check{min-height:79px;padding:8px 10px;background:#e9f1e5;border-radius:7px}
+  .check h3{font-size:14px;margin-bottom:4px}.check p{font-size:12px;line-height:1.43}
+  .compare{display:grid;gap:8px}
+  .compare>div{padding:8px 10px;border-left:3px solid #6eae93;background:#e8f1e6;line-height:1.45;font-size:13px}
+  .compare>div:nth-child(2){border-color:#d6a258;background:#f3eedc}
+  .compare .top{font-size:14px;font-weight:700;display:block;margin-bottom:3px}
+  .summary{background:#eaf3e8}
+  .summary .row{grid-template-columns:76px 1fr}
+  .summary .note{margin-top:12px}
+  @media print{.deck{display:block;padding:0}.slide{break-after:page}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main class="deck">
+  <article class="slide cover" aria-label="封面：中考前半年时间轴">
+    <div class="brand"><span>2027 届 · 西安初三</span><span>NEXTPATH</span></div>
+    <h1>中考前半年<br><em>每一段抓什么？</em></h1>
+    <p class="sub">跟着学校节奏走，每个阶段只抓一件要紧事。</p>
+    <div class="axis" role="list" aria-label="复习重点时间轴，不按时长比例绘制">
+      <div class="node" role="listitem"><span class="dot"></span><span class="when">12 月–1 月</span><b>期末：找反复丢的分</b></div>
+      <div class="node" role="listitem"><span class="dot"></span><span class="when">约 1–2 月</span><b>寒假：先补最要紧的两处</b></div>
+      <div class="node" role="listitem"><span class="dot"></span><span class="when">约 2–4 月</span><b>一模前：换道基础题也会做</b></div>
+      <div class="node" role="listitem"><span class="dot"></span><span class="when">约 4–5 月</span><b>一模后：把老丢的分拿回来</b></div>
+      <div class="node" role="listitem"><span class="dot"></span><span class="when">考前 3–4 周</span><b>冲刺：把会做的题稳定做对</b></div>
+    </div>
+    <div class="foot"><span>规划参考 · 模考节点按学校安排</span><span>01 / 07</span></div>
+  </article>
+  <article class="slide" aria-label="12 月到 1 月：期末用来找问题">
+    <div class="brand"><span>西安初三 · 半年规划</span><span>NEXTPATH</span></div>
+    <div class="step">01 / 12 月–1 月 · 期末前后</div>
+    <h2>期末卷，先看<br>丢的是哪种分</h2>
+    <p class="sub">翻最近两三张卷，找重复出现的错误。</p>
+    <div class="content rows">
+      <div class="row"><span class="tag">没学懂</span><span>概念说不清 → 回课本和老师例题。</span></div>
+      <div class="row"><span class="tag">不熟练</span><span>听得懂，换个条件就卡 → 做同类变式。</span></div>
+      <div class="row"><span class="tag">会却丢分</span><span>总漏条件、步骤或单位 → 针对那一步改。</span></div>
+    </div>
+    <div class="note"><b>家长做一件事：</b>和孩子找出这次、上次都丢分的两类题。</div>
+    <div class="foot"><span>期末成绩用来找问题，不用来定档</span><span>02 / 07</span></div>
+  </article>
+  <article class="slide" aria-label="寒假：补一到两处反复失分">
+    <div class="brand"><span>西安初三 · 半年规划</span><span>NEXTPATH</span></div>
+    <div class="step">02 / 寒假 · 约 1–2 月</div>
+    <h2>寒假别求补全<br>先把两处补实</h2>
+    <p class="sub">优先补经常考、反复错、后面还会用到的点。</p>
+    <div class="content flow">
+      <div><strong>1</strong><p><b>选一个真问题：</b>函数题换条件就不会列式。</p></div>
+      <div><strong>2</strong><p><b>练最卡的一步：</b>先练从条件找数量关系。</p></div>
+      <div><strong>3</strong><p><b>隔几天验一次：</b>换一道题，不看答案自己做。</p></div>
+    </div>
+    <div class="note"><b>怎么知道补上了？</b>不是做完多少页，而是换道题也能起笔、做对。</div>
+    <div class="foot"><span>假期留出休息时间，不额外开满课表</span><span>03 / 07</span></div>
+  </article>
+  <article class="slide" aria-label="开学到一模前：验证基础题是否真正掌握">
+    <div class="brand"><span>西安初三 · 半年规划</span><span>NEXTPATH</span></div>
+    <div class="step">03 / 开学–一模前 · 约 2–4 月</div>
+    <h2>别只问讲到哪<br>要看能不能做</h2>
+    <p class="sub">校内按章复习，课后只补当周没吃透的内容。</p>
+    <div class="content compare">
+      <div><span class="top">学会没？换题看。</span>能不看例题、独立做对基础题，再往综合题走。</div>
+      <div><span class="top">进步没？连着看。</span>记录总分、分科和已有名次。卷子难度会变，别只看涨跌分。</div>
+    </div>
+    <div class="note"><b>家长看名次：</b>同年级、参试范围相近才适合比较。只有班排，就先看班里的变化。</div>
+    <div class="foot"><span>班级名次不能直接当城六区位次</span><span>04 / 07</span></div>
+  </article>
+  <article class="slide" aria-label="一模后二模前：优先减少重复失分">
+    <div class="brand"><span>西安初三 · 半年规划</span><span>NEXTPATH</span></div>
+    <div class="step">04 / 一模后–二模前 · 约 4–5 月</div>
+    <h2>一模之后<br>挑最能追回的分</h2>
+    <p class="sub">从卷子里挑一两类反复失分的题，按原因练。</p>
+    <div class="content checks">
+      <div class="check"><h3>审题漏条件</h3><p>先标出限制和关键量，再动笔。</p></div>
+      <div class="check"><h3>第一步不会</h3><p>回到对应知识点，做一道基础题。</p></div>
+      <div class="check"><h3>算到一半错</h3><p>找出最常算错的那一步，单练再复查。</p></div>
+      <div class="check"><h3>会做却扣分</h3><p>对照评分要求，把步骤或单位写全。</p></div>
+    </div>
+    <div class="note"><b>二模先查：</b>一模老丢的分，这次还在丢吗？</div>
+    <div class="foot"><span>不是每科都加量，先处理最常见的错</span><span>05 / 07</span></div>
+  </article>
+  <article class="slide" aria-label="考前三到四周：稳住到手分">
+    <div class="brand"><span>西安初三 · 半年规划</span><span>NEXTPATH</span></div>
+    <div class="step">05 / 考前 3–4 周 · 约 5 月下旬–6 月</div>
+    <h2>少丢一次分<br>比多做一套题值</h2>
+    <p class="sub">小缺口还可以补，不再从头重学一整章。</p>
+    <div class="content rows">
+      <div class="row"><span class="tag">时间</span><span>用学校的整卷训练，练卡题先跳过、留出检查时间。</span></div>
+      <div class="row"><span class="tag">规范</span><span>专查漏写的单位、步骤和答题位置。</span></div>
+      <div class="row"><span class="tag">状态</span><span>保持作息；白天做过整卷，晚上先复盘，不硬加一套。</span></div>
+    </div>
+    <div class="note"><b>家长少做一件事：</b>不在最后几天临时加任务、改作息。</div>
+    <div class="foot"><span>考前重点：把已经会做的题做对</span><span>06 / 07</span></div>
+  </article>
+  <article class="slide summary" aria-label="家长并行时间线：报名、考务与备选高中">
+    <div class="brand"><span>西安初三 · 半年规划</span><span>NEXTPATH</span></div>
+    <div class="step">家长另留一张清单</div>
+    <h2>孩子忙复习<br>这些事家长先做</h2>
+    <p class="sub">择校与考务不用全挤到中考前。</p>
+    <div class="content rows">
+      <div class="row"><span class="tag">现在–寒假</span><span>先查高中校区、往年统招资料和通勤，了解家里能接受哪些选择。</span></div>
+      <div class="row"><span class="tag">开学后</span><span>留意报名与资格确认，提前问清体育、实验操作安排。</span></div>
+      <div class="row"><span class="tag">模考后</span><span>结合可比名次，把想争取、较接近和可备选的学校列成冲、稳、保清单。</span></div>
+    </div>
+    <div class="note"><b>先做功课，不提前定志愿。</b>考试与招生时间以当年官方通知和学校安排为准。</div>
+    <div class="foot"><span>每次新成绩，都是一次调整计划的机会</span><span>07 / 07</span></div>
+  </article>
+</main>
+</body>
+</html>

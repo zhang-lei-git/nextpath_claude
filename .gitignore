@@ -1,0 +1,16 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+backend/var/
+*.db
+miniprogram/private.config.json
+miniprogram/project.private.config.json
+
+# 本地私有与生成物
+_local_private/
+.git-old-nextpath/
+.qa_*/
+work/**/*.zip
+node_modules/

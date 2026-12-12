@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "NextPath",
+  "usingComponents": {
+    "bottom-nav": "/components/bottom-nav/index"
+  }
+}

@@ -1,0 +1,17 @@
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+sqlalchemy[asyncio]==2.0.41
+alembic==1.16.4
+aiosqlite==0.21.0
+asyncpg==0.30.0
+python-multipart==0.0.20
+pydantic==2.11.5
+pytest==8.3.5
+pytest-asyncio==0.25.3
+httpx==0.28.1
+alibabacloud_ocr_api20210707>=3.1.0
+alibabacloud_tea_openapi>=0.4.2
+alibabacloud_tea_util>=0.3.13
+pypdf==5.9.0
+pypdfium2==4.30.0
+Pillow>=11.0,<13
